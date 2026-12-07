@@ -1,0 +1,15 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M188 8H68C34.8629 8 8 34.8629 8 68V188C8 221.137 34.8629 248 68 248H188C221.137 248 248 221.137 248 188V68C248 34.8629 221.137 8 188 8Z" fill="#111318" stroke-width="8.8" stroke="url(#paint0_linear_30_103)"/>
+<path d="M136 128C136 146.778 120.778 162 102 162C83.2223 162 68 146.778 68 128C68 109.222 83.2223 94 102 94C120.778 94 136 109.222 136 128Z" stroke-width="14.4" stroke="#7DD3FC"/>
+<path d="M136.28 175.52C143.922 170.172 150.161 163.061 154.469 154.788C158.777 146.516 161.026 137.327 161.026 128C161.026 118.673 158.777 109.484 154.469 101.211C150.161 92.939 143.922 85.8275 136.28 80.48" stroke-width="15.2" stroke-linecap="round" stroke="#3B82F6"/>
+<path opacity="0.88" d="M176.84 85.64C172.648 78.2221 167.377 71.4683 161.2 65.6" stroke-width="10.4" stroke-linecap="round" stroke="#3B82F6"/>
+<path opacity="0.88" d="M187.04 140.72C188.301 132.287 188.301 123.713 187.04 115.28" stroke-width="10.4" stroke-linecap="round" stroke="#3B82F6"/>
+<path opacity="0.88" d="M161.2 190.4C167.377 184.532 172.648 177.778 176.84 170.36" stroke-width="10.4" stroke-linecap="round" stroke="#3B82F6"/>
+<defs>
+<linearGradient id="paint0_linear_30_103" x1="8" y1="8" x2="248" y2="248" gradientUnits="userSpaceOnUse">
+<stop stop-color="#7DD3FC"/>
+<stop offset="0.55" stop-color="#3B82F6"/>
+<stop offset="1" stop-color="#5B9BFF"/>
+</linearGradient>
+</defs>
+</svg>

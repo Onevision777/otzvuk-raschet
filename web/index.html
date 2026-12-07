@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отзвук · Расчёт — калькулятор стоимости ИИ-озвучки</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="mark.svg" alt="" aria-hidden="true">
+        <div class="brand-copy">
+          <div class="brand-title">Отзвук <span>· Расчёт</span></div>
+          <div class="brand-subtitle">Калькулятор стоимости ИИ-озвучки и локализации</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="priceBadge" class="badge badge--muted">
+          <span class="badge-dot"></span>
+          <span id="priceBadgeText">Загрузка прайса…</span>
+        </div>
+        <button id="toggleDataPanel" class="panel-toggle" type="button" aria-expanded="false" aria-controls="dataPanel">
+          <span>Источники данных</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="dataPanel" class="data-panel" aria-hidden="true">
+      <div class="data-panel-grid">
+        <div class="field-block">
+          <label class="field-label" for="localPath">Локальный файл прайса</label>
+          <div class="input-row">
+            <input id="localPath" class="text-input" type="text" spellcheck="false"
+                   placeholder="price_dubbing_public.xlsx или полный путь к .xlsx">
+            <button id="pickFile" class="btn btn--subtle" type="button">Выбрать</button>
+            <button id="loadLocal" class="btn btn--primary" type="button">Загрузить</button>
+          </div>
+        </div>
+        <div class="field-block">
+          <label class="field-label" for="yandexLink">Публичная ссылка Яндекс.Диска</label>
+          <div class="input-row">
+            <input id="yandexLink" class="text-input" type="text" spellcheck="false"
+                   placeholder="https://disk.yandex.ru/d/...">
+            <button id="updatePrice" class="btn btn--primary" type="button">Обновить прайс</button>
+          </div>
+        </div>
+      </div>
+      <div class="data-panel-meta">
+        <span id="priceSource">Источник: —</span>
+        <span class="meta-separator">•</span>
+        <span id="priceTime">Обновлено: —</span>
+      </div>
+    </section>
+
+    <main class="layout">
+      <div class="column column--left">
+
+        <section class="card" aria-labelledby="tariffTitle">
+          <div class="card-head">
+            <div class="step-index">01</div>
+            <div>
+              <h2 id="tariffTitle" class="card-title">Базовый тариф</h2>
+              <p class="card-subtitle">Выберите формат обработки видео</p>
+            </div>
+          </div>
+          <div id="baseOptions" class="tariff-grid" role="radiogroup" aria-label="Базовый тариф"></div>
+        </section>
+
+        <section class="card" aria-labelledby="durationTitle">
+          <div class="card-head">
+            <div class="step-index">02</div>
+            <div>
+              <h2 id="durationTitle" class="card-title">Длительность видео</h2>
+              <p class="card-subtitle">От 1 до 180 минут · результат пересчитывается сразу</p>
+            </div>
+          </div>
+
+          <div class="duration-readout">
+            <div class="duration-value">
+              <input id="minutesInput" class="minutes-input tabular" type="number" min="1" max="180" step="1" value="30" aria-label="Длительность в минутах">
+              <span class="duration-unit">мин</span>
+            </div>
+            <div id="durationHint" class="duration-hint">Стандартный ролик</div>
+          </div>
+
+          <div class="slider-wrap">
+            <input id="minutesSlider" class="range-slider" type="range" min="1" max="180" step="1" value="30" aria-label="Ползунок длительности">
+            <div class="slider-scale"><span>1</span><span>45</span><span>90</span><span>135</span><span>180</span></div>
+          </div>
+
+          <div id="presetChips" class="preset-row" aria-label="Быстрые значения длительности">
+            <button class="chip tabular" type="button" data-minutes="10">10 мин</button>
+            <button class="chip tabular" type="button" data-minutes="30">30 мин</button>
+            <button class="chip tabular" type="button" data-minutes="45">45 мин</button>
+            <button class="chip tabular" type="button" data-minutes="60">60 мин</button>
+            <button class="chip tabular" type="button" data-minutes="90">90 мин</button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="detailsTitle">
+          <div class="card-head">
+            <div class="step-index">03</div>
+            <div>
+              <h2 id="detailsTitle" class="card-title">Тематика и опции</h2>
+              <p class="card-subtitle">Сложность текста и дополнительные услуги</p>
+            </div>
+          </div>
+
+          <div class="field-block field-block--spaced">
+            <label class="field-label">Тематика и сложность</label>
+            <div id="themeSelect" class="custom-select" tabindex="0" role="listbox" aria-label="Тематика и сложность">
+              <span id="themeValue" class="custom-select-value">—</span>
+              <svg class="custom-select-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+              <div id="themeMenu" class="custom-select-menu" role="listbox"></div>
+            </div>
+            <p id="themeDescription" class="field-help"></p>
+          </div>
+
+          <div class="section-label">Дополнительные опции</div>
+          <div id="optionList" class="option-list"></div>
+
+          <div id="urgencyRow" class="toggle-row toggle-row--urgent"></div>
+        </section>
+
+      </div>
+
+      <aside class="column column--right">
+        <section class="card summary-card" aria-labelledby="summaryTitle">
+          <div class="summary-head">
+            <div>
+              <div class="eyebrow">Итоговый расчёт</div>
+              <h2 id="summaryTitle" class="summary-title">Стоимость проекта</h2>
+            </div>
+            <span class="live-pill"><span></span> Live</span>
+          </div>
+
+          <div class="total-block">
+            <div id="totalValue" class="total-value tabular">—</div>
+            <div class="total-caption">округлено до 10 ₽</div>
+          </div>
+
+          <div class="avg-row">
+            <div>
+              <div class="avg-label">Средняя цена</div>
+              <div class="avg-sub">за 1 минуту видео</div>
+            </div>
+            <div id="avgValue" class="avg-value tabular">—</div>
+          </div>
+
+          <div class="section-label section-label--summary">Детализация</div>
+          <div id="breakdown" class="breakdown"></div>
+
+          <details class="formula">
+            <summary>Расшифровка формулы <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+            <pre id="formulaText" class="formula-text"></pre>
+          </details>
+
+          <div class="summary-actions">
+            <button id="resetBtn" class="btn btn--ghost" type="button">Сбросить параметры</button>
+            <button id="exportBtn" class="btn btn--accent" type="button">Экспортировать расчёт</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span id="footerStatus">—</span>
+      <span>Локальный расчёт · без отправки данных</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

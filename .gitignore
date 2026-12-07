@@ -1,0 +1,18 @@
+# Сборка и рабочие файлы — не в репозиторий
+dist/
+build/
+*.spec.bak
+Сметы/
+Расчёты/
+__pycache__/
+*.pyc
+
+# Окружения Python
+venv/
+.venv/
+
+# Служебное Windows и редакторов
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
